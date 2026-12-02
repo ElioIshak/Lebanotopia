@@ -111,7 +111,7 @@ const philosophicalEntries = [
     name: "OVID",
     source: "Metamorphoses",
     theme: "The Golden, Silver, and Bronze Ages.",
-    explanation: "Ovid describes a progression from the Golden Age to the Silver Age and then the Bronze Age. The changing ages reflect a deterioration in human relationships with justice, work, conflict, and the earth. For this project, focus on the Golden, Silver, and Bronze Ages covered in our course.",
+    explanation: "Ovid describes a progression from the Golden Age to the Silver Age and then the Bronze Age. The changing ages reflect a deterioration in human relationships with justice, work, conflict, and the earth.",
     interpretation: "We cannot assume that people will always act generously or responsibly. Institutions therefore need independent courts, public audits, transparent decisions, and environmental limits to address misconduct and prevent the deterioration of society.",
   },
   {
