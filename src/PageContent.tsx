@@ -272,6 +272,9 @@ function ConstitutionContent({ article, setArticle }: { article: number; setArti
         <p>{constitutionArticles[active][1]}</p>
       </div>
       <div className="constitution-satire"><span>HUMOROUS CONSTITUTIONAL ARTICLES</span>{humorousArticles.map((line) => <p key={line}>{line}</p>)}</div>
+      <ContentSection label="CLOSING STATEMENT" title="The Constitution does not promise that everyone will behave perfectly.">
+        <p>It establishes rules that protect citizens even when people in power fail to behave responsibly.</p>
+      </ContentSection>
     </>
   );
 }
@@ -345,6 +348,9 @@ function EducationContent() {
         <p>Parents no longer need to sell a kidney to pay university tuition.</p>
         <p>A skilled technician deserves the same human dignity as a university professor.</p>
       </div>
+      <ContentSection label="CLOSING STATEMENT" title="The purpose of education is not simply to produce graduates.">
+        <p>It is to give people the knowledge and opportunities to build meaningful lives.</p>
+      </ContentSection>
     </>
   );
 }
@@ -419,7 +425,10 @@ function InfrastructureHealthcareContent() {
       <ContentSection label="DIGITAL PUBLIC SERVICES" title="Public services are accessible online and in person.">
         <p>Citizens can access public information, applications, appointments, and administrative services through secure digital platforms. In-person alternatives remain available for people who need them.</p>
       </ContentSection>
-      <div className="arrival-quote">Google Maps finally gives you an actual arrival time, not an optimistic suggestion.</div>
+      <div className="arrival-quote">Google Maps finally gives you an actual arrival time, not an optimistic suggestion. Children will ask their grandparents what generator subscriptions were. A hospital appointment is no longer a test of personal connections.</div>
+      <ContentSection label="CLOSING STATEMENT" title="Infrastructure is not a luxury.">
+        <p>It is the foundation that allows people to live, work, study, and participate in society.</p>
+      </ContentSection>
     </>
   );
 }
@@ -430,6 +439,9 @@ function EnvironmentContent() {
       {environmentSections.map(([title, body]) => <ContentSection key={title} label={title} title={title}><p>{body}</p></ContentSection>)}
       <div className="environment-policies">FORESTS <i/> WATER <i/> SOIL <i/> COAST</div>
       <p className="humor-note">The Mediterranean Sea is not a national garbage disposal system.</p>
+      <ContentSection label="CLOSING STATEMENT" title="Natural resources are not unlimited property to consume.">
+        <p>They are a shared inheritance that must remain available to the generations that follow us.</p>
+      </ContentSection>
     </>
   );
 }
@@ -439,9 +451,10 @@ function IdentityContent() {
     <>
       {identitySections.map(([title, body]) => <ContentSection key={title} label={title} title={title}><p>{body}</p></ContentSection>)}
       <ContentSection label="WHAT CHANGES AND WHAT REMAINS" title="Unity does not require uniformity.">
-        <p>The food, music, literature, architecture, languages, dialects, traditions, hospitality, humor, and regional identities remain alive.</p>
+        <p>The food, hospitality, music, literature, crafts, village life, languages, dialects, festivals, and regional identities remain alive.</p>
         <p>What changes is the use of identity as a reason to divide citizens or distribute political power unequally.</p>
       </ContentSection>
+      <p className="humor-note">People may disagree about religion, politics, football, or the best manoushe. Equal rights are not a debate.</p>
       <div className="identity-motto">Different roots. One homeland.</div>
     </>
   );
@@ -480,8 +493,11 @@ function ChallengesContent() {
           <p><b>Response:</b> {response}</p>
         </ContentSection>
       ))}
-      <ContentSection label="THE DESIGN PRINCIPLE" title="We are creating a society that accepts human imperfection.">
-        <p>The success of LebanoTopia does not depend on eliminating every problem. It depends on the ability to recognize problems, confront them, protect citizens, and improve institutions over time.</p>
+      <ContentSection label="THE DESIGN PRINCIPLE" title="Disagreement is managed, not wished away.">
+        <p>Citizens can compete, disagree, pursue personal interests, and elect leaders who disappoint them. Independent institutions, public information, fair laws, and democratic participation allow people to challenge power without destroying the political community.</p>
+      </ContentSection>
+      <ContentSection label="THE CENTRAL QUESTION" title="Are we creating a utopia that assumes people will become perfect, or one that accepts that people will remain imperfect?">
+        <p>We are creating a society that accepts human imperfection. The success of LebanoTopia does not depend on eliminating every problem. It depends on the ability to recognize problems, confront them, protect citizens, and improve institutions over time.</p>
       </ContentSection>
     </>
   );
@@ -534,7 +550,7 @@ function CitizenshipParticipationContent({ state, setState }: { state: any; setS
         <h2 className="citizenship-question">{question.title}</h2>
         <div className="citizenship-answers">{question.options.map((answer, index) => <button key={answer} onClick={() => pickAnswer(index)} className={state.selectedAnswer === index ? state.quizCorrect ? "answer-correct" : "answer-wrong" : ""}><span>{String.fromCharCode(65 + index)}</span>{answer}<i>{state.selectedAnswer === index ? state.quizCorrect ? "✓" : "×" : "↗"}</i></button>)}</div>
         {state.selectedAnswer !== null && <div className={`quiz-feedback ${state.quizCorrect ? "feedback-correct" : ""}`}><span>{state.quizCorrect ? "CITIZENSHIP PRINCIPLE" : "TRY AGAIN"}</span><p>{state.quizCorrect ? question.reason : "Consider which answer protects equal citizenship and keeps public opportunity open to everyone."}</p>{state.quizCorrect && <button onClick={advanceQuiz}>{quiz === quizQuestions.length - 1 ? "FINISH THE QUIZ" : "NEXT QUESTION"} <i>→</i></button>}</div>}
-      </> : <div className="quiz-completion"><span>✳ CITIZENSHIP ISSUED · {state.citizenNumber}</span><h2>Congratulations.<br/><i>You belong here.</i></h2><p>Your card represents rights that belong to every citizen.</p><button onClick={() => { setState("quiz", 0); setState("quizDone", false); setState("answers", []); setState("citizenNumber", ""); }}>REFLECT AGAIN ↺</button></div>}
+      </> : <div className="quiz-completion"><span>✳ CITIZENSHIP ISSUED · {state.citizenNumber}</span><h2>Congratulations.<br/><i>You are now a citizen of LebanoTopia.</i></h2><p>Your card represents equal standing, not a privilege granted by passing a test. Dignity, education, healthcare, and opportunity belong to every citizen.</p><button onClick={() => { setState("quiz", 0); setState("quizDone", false); setState("answers", []); setState("citizenNumber", ""); }}>REFLECT AGAIN ↺</button></div>}
 
       <ContentSection label="NATIONAL PARTICIPATION" title="Citizenship also means participating in decisions that affect the country.">
         <p>Public meetings, elections, consultations, and access to information allow citizens to take part in decisions and hold institutions accountable.</p>
@@ -600,7 +616,7 @@ function ParticipationActivities({ state, setState }: { state: any; setState: (k
         <ContentSection label="ACTIVITY 02 · FICTIONAL POINTS" title="You have 100 fictional points. How would you distribute them?"><p>These are teaching points, not currency, real budget figures, or economic statistics.</p></ContentSection>
         <div className="budget-meter"><span>{remaining} POINTS REMAINING</span><i><b style={{ width: `${spent}%` }} /></i><strong>{spent} / 100 ALLOCATED</strong></div>
         <div className="budget-allocation">{budgetCategories.map(([label, detail, key]) => { const amount = state.budget[key] ?? 0; return <div className="budget-row" key={key}><div><b>{label}</b><span>{detail}</span></div><strong>{amount}</strong><button aria-label={`Reduce ${label} allocation by 10`} disabled={amount < 10} onClick={() => changeBudget(key, -10)}>−</button><button aria-label={`Add 10 points to ${label}`} disabled={remaining < 10} onClick={() => changeBudget(key, 10)}>+</button></div>; })}</div>
-        <div className="budget-tradeoff"><span>THE TRADE-OFF</span><p>{spent === 0 ? "A budget expresses priorities. Start allocating points and consider the trade-offs." : remaining > 0 ? `${spent} points are allocated and ${remaining} remain. Schools need transport and electricity, hospitals need trained staff, and economic activity depends on healthy land and water.` : "All 100 points are allocated. Schools need transport and electricity, hospitals need trained staff, and economic activity depends on healthy land and water. No category can function entirely on its own."}</p></div>
+        <div className="budget-tradeoff"><span>THE TRADE-OFF</span><p>A budget expresses priorities. Schools need transport and electricity, hospitals need trained staff, and economic activity depends on healthy land and water. No category can function entirely on its own.</p><p>{spent === 0 ? "Start allocating points to see how priorities and trade-offs interact." : remaining > 0 ? `${spent} points are allocated and ${remaining} remain.` : "All 100 points are allocated."}</p></div>
       </>}
       {tab === 2 && <>
         <ContentSection label="ACTIVITY 03 · PRESIDENTIAL PRESS CONFERENCE" title="Ask the president a question."><p>Select a question to hear a fictional response about public responsibility.</p></ContentSection>
@@ -626,11 +642,12 @@ function FinaleContent({ step, setStep, choice, setChoice, navigate }: { step: n
   return (
     <>
       <div className="finale-opening">
-        <p>You have explored the Republic of Cedars: its Constitution, government, Parliament, education, employment, economy, regional development, public infrastructure, healthcare, environment, Lebanese identity, philosophical foundations, challenges, citizenship, and national participation.</p>
-        <p>A country where education is an opportunity rather than a privilege. Employment depends on ability rather than political connections. Public office is a responsibility rather than inherited property. A country where healthcare is accessible, essential services work, regions develop, and natural resources are protected.</p>
-        <p>A country where people can disagree, believe differently, pursue different careers, and still enjoy equal citizenship. It is not a perfect country. Its people are not perfect. It is a country that has learned to work for them.</p>
+        <p>A country where education is an opportunity rather than a privilege. Employment depends on ability rather than political connections. Public office is a responsibility rather than inherited property.</p>
+        <p>A country where healthcare is accessible, essential services work, regions develop, and natural resources are protected.</p>
+        <p>A country where people can disagree, believe differently, pursue different careers, and still enjoy equal citizenship.</p>
+        <p>It is not a perfect country. Its people are not perfect. It is a country that has learned to work for them.</p>
       </div>
-      {step < promises.length ? <div className="finale-sequence"><span>THE PROMISE / 0{step + 1} OF 04</span><h2>{promises[step]}</h2><div className="finale-step-dots">{promises.map((_, index) => <i key={index} className={index <= step ? "complete" : ""} />)}</div><button className="panel-primary" onClick={() => setStep(step + 1)}>CONTINUE <i>→</i></button></div> : !choice ? <div className="finale-choice"><Eyebrow>YOU ARE NOW CITIZENS OF LEBANOTOPIA.</Eyebrow><h2>Would you<br/><i>stay?</i></h2><div className="final-choice-list"><button onClick={() => setChoice("stay")}>Yes, I would stay.</button><button onClick={() => setChoice("return")}>I would return.</button><button onClick={() => setChoice("leave")}>I would still leave.</button></div></div> : choice === "stay" ? <div className="finale-response"><span>WELCOME HOME</span><h2>There is room<br/><i>for you here.</i></h2><p>Different roots. One homeland.</p><p>Perhaps the real question was never why people wanted to leave Lebanon. Perhaps it was why Lebanon gave them so few reasons to stay.</p></div> : choice === "return" ? <div className="finale-response"><span>A BRIDGE BETWEEN PLACES</span><h2>There is a way<br/><i>back home.</i></h2><p>Return, collaborate, build a career, or keep a connection across borders. This country should give you reasons to choose—not demand that you stay.</p><button onClick={() => navigate("/explore-lebanon")}>EXPLORE LEBANON ↗</button></div> : <div className="finale-response"><span>THE CHOICE IS YOURS</span><h2>You are free<br/><i>to leave.</i></h2><p>A country that respects its citizens does not force them to stay. The question is whether Lebanon gives people dignity, opportunity, security, and a future worth choosing.</p><p>Perhaps the real question was never why people wanted to leave Lebanon. Perhaps it was why Lebanon gave them so few reasons to stay.</p></div>}
+      {step < promises.length ? <div className="finale-sequence"><span>THE PROMISE / 0{step + 1} OF 04</span><h2>{promises[step]}</h2><div className="finale-step-dots">{promises.map((_, index) => <i key={index} className={index <= step ? "complete" : ""} />)}</div><button className="panel-primary" onClick={() => setStep(step + 1)}>CONTINUE <i>→</i></button></div> : !choice ? <div className="finale-choice"><Eyebrow>YOU ARE NOW CITIZENS OF LEBANOTOPIA.</Eyebrow><h2>Would you<br/><i>stay?</i></h2><div className="final-choice-list"><button onClick={() => setChoice("stay")}>Yes, I would stay.</button><button onClick={() => setChoice("return")}>I would return.</button><button onClick={() => setChoice("leave")}>I would still leave.</button></div></div> : choice === "stay" ? <div className="finale-response"><span>WELCOME HOME</span><h2>There is room<br/><i>for you here.</i></h2><p>Different roots. One homeland.</p><p>Perhaps the real question was never why people wanted to leave Lebanon. Perhaps it was why Lebanon gave them so few reasons to stay.</p></div> : choice === "return" ? <div className="finale-response"><span>A BRIDGE BETWEEN PLACES</span><h2>There is a way<br/><i>back home.</i></h2><p>Return, collaborate, build a career, or keep a connection across borders. This country should give you reasons to choose—not demand that you stay.</p><button onClick={() => navigate("/explore-lebanon")}>EXPLORE LEBANON ↗</button></div> : <div className="finale-response"><span>THE CHOICE IS YOURS</span><h2>The choice<br/><i>is yours.</i></h2><p>You are free to leave. A country that respects its citizens does not force them to stay. The question is whether Lebanon gives people dignity, opportunity, security, and a future worth choosing.</p><p>Perhaps the real question was never why people wanted to leave Lebanon. Perhaps it was why Lebanon gave them so few reasons to stay.</p></div>}
       <div className="identity-motto">Different roots. One homeland.<br/>The Lebanon we never had. The Lebanon we chose to build.</div>
     </>
   );
